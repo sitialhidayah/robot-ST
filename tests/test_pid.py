@@ -21,3 +21,11 @@ def test_pid_output_zero_when_error_zero():
     )
 
     assert output == 0
+
+def test_anti_windup_integral_is_limited():
+    pid = PID(1.0, 0.1, 0.01, integral_limit=5.0)
+
+    for _ in range(100):
+        pid.update(setpoint=10, measured=0, dt=1)
+
+    assert pid.integral == 5.0
